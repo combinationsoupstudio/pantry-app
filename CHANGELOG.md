@@ -14,6 +14,9 @@ All notable changes to this project are listed here. Format: [Keep a Changelog](
 ### Fixed
 - Stock rows on Home and Pantry no longer cut off the eat-first and runs-out hints at phone width; the second line wraps onto two lines ([#51](https://github.com/combinationsoupstudio/pantry-app/issues/51)).
 
+### Changed
+- The README now pictures the starter-recipe browse page, adding one product as several lots, and the Look picker in Settings ([#52](https://github.com/combinationsoupstudio/pantry-app/issues/52)).
+
 ## [0.18.0] - 2026-11-24
 
 ### Added

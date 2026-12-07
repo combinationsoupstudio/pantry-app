@@ -25,6 +25,9 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
   <img src="docs/screens/18-pantry-drawings.jpg" width="200" alt="The Pantry with drawn ink-and-wash food pictures">
   <img src="docs/screens/17-recipe-names.jpg" width="200" alt="A recipe asks: Is it your Shallots? for 3 spring onions">
   <img src="docs/screens/16-household.jpg" width="200" alt="Household sync: synced just now, add another phone">
+  <img src="docs/screens/23-recipe-browse.jpg" width="200" alt="Browse all starter recipes: search, filter chips for meal and time, each recipe marked Ready or how many things to buy">
+  <img src="docs/screens/24-split-into-lots.jpg" width="200" alt="Adding one product as several lots: each lot has an amount, a place and its own date">
+  <img src="docs/screens/25-look-picker.jpg" width="200" alt="Settings: the Look picker, Warm pantry or Market fresh">
 </p>
 
 <sub>Screenshots use made-up demo data. They are rendered by <code>tool/screens/screens_test.dart</code> (dates are set relative to the day it runs). The Release workflow re-renders them after every release and keeps each version's set: see <a href="docs/SCREENSHOTS.md">every version's screenshots</a>. Product pictures in them are from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, CC BY-SA 3.0.</sub>

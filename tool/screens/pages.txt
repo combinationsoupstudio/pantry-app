@@ -12,6 +12,6 @@ shown insights_page.dart
 shown dates_page.dart
 shown stocktake_page.dart
 shown receipt_page.dart
-not-shown settings_page.dart # look picker; screenshot planned in #52
-not-shown starter_library_page.dart # recipe browse; screenshot planned in #52
+shown settings_page.dart
+shown starter_library_page.dart
 not-shown recipe_editor_page.dart # editor form; no picture yet
