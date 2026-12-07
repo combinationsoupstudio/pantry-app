@@ -11,7 +11,7 @@ Idea, spec, build, test, release. The full rules for people and AI assistants ar
 6. Squash merge into `main`. Delete the branch.
 
 ## Releasing
-A release pull request bumps `version:` in `pubspec.yaml`, moves the changelog notes, and updates the README's Status line, page table and roadmap. CI checks the three agree.
+A release pull request bumps `version:` in `pubspec.yaml`, moves the changelog notes, and updates the README's Status line, page table and roadmap. CI checks the three agree, and that the roadmap names the version. Screenshots are automatic: after the release is published, CI re-renders them, keeps each version's set in `docs/screens/archive/` and updates `docs/SCREENSHOTS.md`. A new screen needs a case in `tool/screens/screens_test.dart` and a line in `tool/screens/pages.txt`.
 
 ## Code
 - Every change to household data goes through `HouseholdStore`. Pages never edit lists directly.

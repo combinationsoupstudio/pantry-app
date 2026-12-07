@@ -10,6 +10,15 @@ on:
       - pubspec.yaml
       - .github/workflows/release.yml
   workflow_dispatch:
+    inputs:
+      docs_sync_only:
+        description: 'Only run the docs-sync job (re-render screenshots, sync README status)'
+        type: boolean
+        default: false
+      docs_branch:
+        description: 'Branch docs-sync commits to (use a scratch branch to test)'
+        type: string
+        default: main
 
 concurrency:
   group: release
@@ -26,6 +35,9 @@ jobs:
     name: Signed APK and GitHub Release
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      new: ${{ steps.version.outputs.new }}
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,3 +116,59 @@ jobs:
       - name: Remove the key file
         if: always()
         run: rm -f "$RUNNER_TEMP/pantry-release.jks"
+
+  # Every release leaves GitHub looking like the app: the screenshots are re-rendered from the code and the
+  # README status follows pubspec.yaml, committed straight back to main (ADR 0016).
+  docs-sync:
+    name: Refresh screenshots and README status
+    needs: release
+    if: ${{ always() && ((needs.release.result == 'success' && needs.release.outputs.new == 'true') || inputs.docs_sync_only) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BRANCH: ${{ inputs.docs_branch || 'main' }}
+      TAG: ${{ needs.release.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.docs_branch || 'main' }}
+          fetch-depth: 0
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: pip install pillow
+      - name: Render the screenshots from the code
+        run: tool/screens/render.sh
+      - name: Sync the README status to pubspec.yaml
+        run: node tool/sync-readme-status.mjs
+      - name: Commit what changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add docs/screens docs/SCREENSHOTS.md README.md
+          if git diff --cached --quiet; then
+            echo "Screenshots and README already match the app. Nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs: refresh screenshots and status for v${version} (release)"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "$BRANCH" || true
+            if git push origin "HEAD:${BRANCH}"; then
+              echo "Committed the refreshed screenshots to ${BRANCH}." | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          # main refused the push (branch protection): fall back to a pull request, never leave it undone.
+          pr_branch="docs/sync-v${version}"
+          git push -f origin "HEAD:refs/heads/${pr_branch}"
+          gh pr create --base "$BRANCH" --head "$pr_branch" \
+            --title "docs: refresh screenshots and status for v${version} (release)" \
+            --body "Opened by the Release workflow because ${BRANCH} refused a direct push. Re-rendered from the code (ADR 0016)." || true
+          echo "::warning::Push to ${BRANCH} refused; opened a pull request instead."
