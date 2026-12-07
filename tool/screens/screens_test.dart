@@ -390,4 +390,48 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('nav-shopping')));
     await shot(tester, '19-shopping-drawings');
   });
+
+  testWidgets('v0.16 to v0.18 screens', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    final store = await demoStore();
+    await tester.pumpWidget(PantryApp(store: store));
+    await tester.pumpAndSettle();
+    // The starter-recipe browse page, filters and all.
+    await tester.tap(find.byKey(const ValueKey('nav-recipes')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('browse-starters')),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.byKey(const ValueKey('browse-starters')));
+    await shot(tester, '23-recipe-browse');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    // One product bought as several lots, each to its own place with its own date.
+    await tester.tap(find.byKey(const ValueKey('nav-pantry')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add item'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const ValueKey('field-name')), 'Tinned tomatoes');
+    await tester.enterText(find.byKey(const ValueKey('field-qty')), '6');
+    final split = find.byKey(const ValueKey('split-lots'));
+    await tester.scrollUntilVisible(split, 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(split);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -250));
+    await shot(tester, '24-split-into-lots');
+    Navigator.of(tester.element(find.byKey(const ValueKey('save-item')))).pop();
+    await tester.pumpAndSettle();
+    // The look picker in Settings.
+    await tester.tap(find.byKey(const ValueKey('nav-home')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const ValueKey('look')), 200, scrollable: find.byType(Scrollable).last);
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, 180));
+    await shot(tester, '25-look-picker');
+  });
 }

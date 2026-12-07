@@ -10,6 +10,7 @@ All notable changes to this project are listed here. Format: [Keep a Changelog](
 ### Changed
 - All 22 README screenshots re-rendered from v0.18.0 (new Home, Market fresh look). The screens tool now sets its demo dates relative to the day it runs, so nothing in the demo stock looks long past its date ([#49](https://github.com/combinationsoupstudio/pantry-app/issues/49)).
 - The README now describes v0.18.0: status, Home and Recipes rows, storage notes, CI and the roadmap. CI fails a pull request if the README or this changelog names a different version from `pubspec.yaml` ([ADR 0015](docs/adr/0015-readme-version-check.md), [#47](https://github.com/combinationsoupstudio/pantry-app/issues/47)).
+- The README now pictures the starter-recipe browse page, adding one product as several lots, and the Look picker in Settings ([#52](https://github.com/combinationsoupstudio/pantry-app/issues/52)).
 
 ### Fixed
 - Stock rows on Home and Pantry no longer cut off the eat-first and runs-out hints at phone width; the second line wraps onto two lines ([#51](https://github.com/combinationsoupstudio/pantry-app/issues/51)).
