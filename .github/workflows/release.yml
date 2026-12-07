@@ -39,7 +39,7 @@ jobs:
       new: ${{ steps.version.outputs.new }}
       tag: ${{ steps.version.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -129,7 +129,7 @@ jobs:
       BRANCH: ${{ inputs.docs_branch || 'main' }}
       TAG: ${{ needs.release.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ inputs.docs_branch || 'main' }}
           fetch-depth: 0
