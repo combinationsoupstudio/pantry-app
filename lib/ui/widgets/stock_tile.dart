@@ -155,7 +155,8 @@ class StockTile extends StatelessWidget {
                                 ),
                             ],
                           ),
-                          maxLines: 1,
+                          maxLines: 2,
+                          // Two lines: the runs-out and eat-first hints must never be clipped (#51).
                           overflow: TextOverflow.ellipsis,
                           style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                         ),
