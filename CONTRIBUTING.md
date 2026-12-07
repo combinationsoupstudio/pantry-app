@@ -7,8 +7,11 @@ Idea, spec, build, test, release. The full rules for people and AI assistants ar
 2. Branch from `main`, named for the issue: `feat/30-recipes-pack-2`, `fix/41-…`, `docs/…`, `chore/…`.
 3. Commit with [Conventional Commits](https://www.conventionalcommits.org/), naming the issue: `feat(recipes): pack 2 (#30)`.
 4. Open a pull request that says `Closes #<issue>`. Fill in the template.
-5. CI must be green: formatting, analysis with no infos, all tests, APK build.
+5. CI must be green: README and changelog version check, formatting, analysis with no infos, all tests, APK build.
 6. Squash merge into `main`. Delete the branch.
+
+## Releasing
+A release pull request bumps `version:` in `pubspec.yaml`, moves the changelog notes, and updates the README's Status line, page table and roadmap. CI checks the three agree.
 
 ## Code
 - Every change to household data goes through `HouseholdStore`. Pages never edit lists directly.
