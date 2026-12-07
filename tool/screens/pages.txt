@@ -1,0 +1,17 @@
+# Every file in lib/ui/pages/ must be listed here, one per line:
+#   shown <file>             a screenshot of it is in docs/screens (tool/screens/screens_test.dart)
+#   not-shown <file> # why   deliberately not pictured yet
+# tool/check-readme.mjs fails CI for a page that is not listed, so a new screen cannot ship unnoticed.
+shown home_page.dart
+shown pantry_page.dart
+shown shopping_page.dart
+shown recipes_page.dart
+shown recipe_detail_page.dart
+shown household_page.dart
+shown insights_page.dart
+shown dates_page.dart
+shown stocktake_page.dart
+shown receipt_page.dart
+not-shown settings_page.dart # look picker; screenshot planned in #52
+not-shown starter_library_page.dart # recipe browse; screenshot planned in #52
+not-shown recipe_editor_page.dart # editor form; no picture yet

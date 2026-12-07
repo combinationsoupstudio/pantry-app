@@ -4,6 +4,9 @@ All notable changes to this project are listed here. Format: [Keep a Changelog](
 
 ## [Unreleased]
 
+### Added
+- Every release now re-renders the README screenshots from the code, keeps that version's set under `docs/screens/archive/vX.Y.Z/`, rebuilds the gallery [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md) and syncs the README Status line, committed back to `main` by the Release workflow. Screenshots for past releases were rendered from their own tags. CI also fails if the roadmap does not name the released version or a page under `lib/ui/pages/` is not listed in `tool/screens/pages.txt` ([ADR 0016](docs/adr/0016-release-docs-sync.md), [#53](https://github.com/combinationsoupstudio/pantry-app/issues/53)).
+
 ### Changed
 - All 22 README screenshots re-rendered from v0.18.0 (new Home, Market fresh look). The screens tool now sets its demo dates relative to the day it runs, so nothing in the demo stock looks long past its date ([#49](https://github.com/combinationsoupstudio/pantry-app/issues/49)).
 - The README now describes v0.18.0: status, Home and Recipes rows, storage notes, CI and the roadmap. CI fails a pull request if the README or this changelog names a different version from `pubspec.yaml` ([ADR 0015](docs/adr/0015-readme-version-check.md), [#47](https://github.com/combinationsoupstudio/pantry-app/issues/47)).

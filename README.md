@@ -9,7 +9,7 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
 ## What it does
 
 <p>
-  <img src="docs/screens/1-home.jpg" width="200" alt="Home: house stock score, list, meals and use-by tiles, running-low items">
+  <img src="docs/screens/1-home.jpg" width="200" alt="Home: a teal header with how stocked the house is, tiles for the list, meals ready and dates soon, running-low items">
   <img src="docs/screens/2-pantry.jpg" width="200" alt="Pantry: kitchen stock first, each item with its picture or icon, 2 loaves · need 1, light - / + buttons">
   <img src="docs/screens/3-pantry-stored.jpg" width="200" alt="Further down the Pantry: the extra stock stored away">
   <img src="docs/screens/6-recipe-ingredients.jpg" width="200" alt="A recipe: in-stock bar, Ingredients and Method tabs, add missing to list">
@@ -23,11 +23,11 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
   <img src="docs/screens/14-stocktake.jpg" width="200" alt="Stocktake: one item at a time, That's right or count it">
   <img src="docs/screens/15-receipt.jpg" width="200" alt="Checking a scanned Woolworths receipt: lines matched to stock, total matches">
   <img src="docs/screens/18-pantry-drawings.jpg" width="200" alt="The Pantry with drawn ink-and-wash food pictures">
-  <img src="docs/screens/17-recipe-names.jpg" width="200" alt="A recipe asks: Is it your Shallots? for 3 spring onoins">
+  <img src="docs/screens/17-recipe-names.jpg" width="200" alt="A recipe asks: Is it your Shallots? for 3 spring onions">
   <img src="docs/screens/16-household.jpg" width="200" alt="Household sync: synced just now, add another phone">
 </p>
 
-<sub>Screenshots use made-up demo data. They are rendered by <code>tool/screens/screens_test.dart</code> (dates are set relative to the day it runs); the release checklist says when to re-run it. Product pictures in them are from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, CC BY-SA 3.0.</sub>
+<sub>Screenshots use made-up demo data. They are rendered by <code>tool/screens/screens_test.dart</code> (dates are set relative to the day it runs). The Release workflow re-renders them after every release and keeps each version's set: see <a href="docs/SCREENSHOTS.md">every version's screenshots</a>. Product pictures in them are from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, CC BY-SA 3.0.</sub>
 
 | Page | What it is for |
 | --- | --- |

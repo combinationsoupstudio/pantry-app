@@ -5,7 +5,7 @@
 2. Bump `version:` in `pubspec.yaml` (`0.2.0+2`: the name, then the build number, which must always go up).
 3. Move the `[Unreleased]` notes in `CHANGELOG.md` under the new version with today's date.
 4. Update `README.md` in the same pull request: the `> **Status: vX.Y.Z**` line, the page table if a page changed, and the roadmap. CI (`tool/check-readme.mjs`) fails the pull request if the README or the changelog names a different version from `pubspec.yaml` ([ADR 0015](adr/0015-readme-version-check.md)).
-5. If the release changes how a screen looks, re-run the screens tool (`flutter test --update-goldens tool/screens/screens_test.dart`), convert `tool/screens/goldens/*.png` to `docs/screens/*.jpg` (1080 x 2400, quality 85) and commit them in the same pull request. The tool sets its demo dates relative to the day it runs.
+5. Add any new screen to `tool/screens/screens_test.dart` and to `tool/screens/pages.txt` (CI fails for an unlisted page). The screenshots themselves are automatic: after the release is published, the **docs-sync** job re-renders every picture from the code, keeps this version's set in `docs/screens/archive/vX.Y.Z/`, rebuilds the gallery at `docs/SCREENSHOTS.md`, syncs the README Status line, and commits it all to `main` ([ADR 0016](adr/0016-release-docs-sync.md)). To preview locally run `tool/screens/render.sh`.
 6. Merge that as a `chore: release v0.2.0` pull request.
 7. On the merge to `main`, the **Release** workflow sees a version with no tag yet. It tests, builds the signed APK, tags the commit `v0.2.0` and publishes it under Releases.
 
