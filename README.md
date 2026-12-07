@@ -19,7 +19,7 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
   <img src="docs/screens/11-edit-measured.jpg" width="200" alt="Editing a measured item: scan barcode, take photo, pack size, left in the open one">
   <img src="docs/screens/12-find-picture.jpg" width="200" alt="Find picture: Australian washed potato products with their pictures">
   <img src="docs/screens/13-use-by-dates.jpg" width="200" alt="Use-by dates grouped: past its date, within a week, within a month, later, one row per batch">
-  <img src="docs/screens/21-use-by-batches.jpg" width="200" alt="An item's use-by batches: 2 use by 18/11 (use these first), 2 about 2/12 (guessed), 2 with no date and a Date it button">
+  <img src="docs/screens/21-use-by-batches.jpg" width="200" alt="An item's batches: 2 use by one date (use these first), 2 about a later date (guessed), 2 with no date and a Date it button">
   <img src="docs/screens/14-stocktake.jpg" width="200" alt="Stocktake: one item at a time, That's right or count it">
   <img src="docs/screens/15-receipt.jpg" width="200" alt="Checking a scanned Woolworths receipt: lines matched to stock, total matches">
   <img src="docs/screens/18-pantry-drawings.jpg" width="200" alt="The Pantry with drawn ink-and-wash food pictures">
@@ -27,7 +27,7 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
   <img src="docs/screens/16-household.jpg" width="200" alt="Household sync: synced just now, add another phone">
 </p>
 
-<sub>Screenshots use made-up demo data. They are rendered by <code>tool/screens/screens_test.dart</code>. Product pictures in them are from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, CC BY-SA 3.0.</sub>
+<sub>Screenshots use made-up demo data. They are rendered by <code>tool/screens/screens_test.dart</code> (dates are set relative to the day it runs); the release checklist says when to re-run it. Product pictures in them are from <a href="https://world.openfoodfacts.org">Open Food Facts</a>, CC BY-SA 3.0.</sub>
 
 | Page | What it is for |
 | --- | --- |
