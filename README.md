@@ -4,7 +4,7 @@ A household stock app for Android. Two people, two phones, one house: what we ha
 
 Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Batemans Bay, NSW. It starts as a private app for one household, and every stage is built the way a production app would be: small pull requests, automated checks on every change, written design decisions, tagged releases.
 
-> **Status: v0.18.0.** Stock is kept on each phone and works with no signal. Phones in one household sync through a small Cloudflare Worker ([ADR 0010](docs/adr/0010-household-sync.md)). 105 starter recipes with full methods, use-by and best-before batches, and a shared product library are in. See the [changelog](CHANGELOG.md) and the [latest release](../../releases/latest).
+> **Status: v0.17.0.** Stock is kept on each phone and works with no signal. Phones in one household sync through a small Cloudflare Worker ([ADR 0010](docs/adr/0010-household-sync.md)). 105 starter recipes with full methods, use-by and best-before batches, and a shared product library are in. See the [changelog](CHANGELOG.md) and the [latest release](../../releases/latest).
 
 ## What it does
 
