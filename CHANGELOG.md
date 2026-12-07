@@ -4,6 +4,9 @@ All notable changes to this project are listed here. Format: [Keep a Changelog](
 
 ## [Unreleased]
 
+### Changed
+- The README now describes v0.18.0: status, Home and Recipes rows, storage notes, CI and the roadmap. CI fails a pull request if the README or this changelog names a different version from `pubspec.yaml` ([ADR 0015](docs/adr/0015-readme-version-check.md), [#47](https://github.com/combinationsoupstudio/pantry-app/issues/47)).
+
 ## [0.18.0] - 2026-11-24
 
 ### Added

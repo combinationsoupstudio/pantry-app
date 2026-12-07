@@ -13,7 +13,7 @@ Idea, spec, build, test, release. Every piece of work follows the same path:
 3. **Commits name the issue**: `feat(recipes): pack 2 recipes (#30)`. Conventional Commits.
 4. **Pull request closes the issue**: the body says `Closes #30` and ticks the *Done when* list. Fill in the template.
 5. **CI must be green**: formatting, `flutter analyze` with no issues, every test, the APK build.
-6. **Release**: bump `version:` in `pubspec.yaml` and move the CHANGELOG notes in the same pull request. The Release workflow tags and publishes the signed APK on merge. Never tag by hand. See `docs/RELEASING.md`.
+6. **Release**: bump `version:` in `pubspec.yaml`, move the CHANGELOG notes and update the README (the `Status:` line, the page table and the roadmap) in the same pull request. CI fails if the README or the CHANGELOG names a different version from `pubspec.yaml` (`tool/check-readme.mjs`). The Release workflow tags and publishes the signed APK on merge. Never tag by hand. See `docs/RELEASING.md`.
 
 One issue per pull request where possible. If work uncovers something else, open a new issue for it rather than widening the current one.
 

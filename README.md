@@ -4,7 +4,7 @@ A household stock app for Android. Two people, two phones, one house: what we ha
 
 Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Batemans Bay, NSW. It starts as a private app for one household, and every stage is built the way a production app would be: small pull requests, automated checks on every change, written design decisions, tagged releases.
 
-> **Status: v0.9.** Stock is kept on each phone and works with no signal. Phones in one household sync through a small Cloudflare Worker (v0.9, [ADR 0010](docs/adr/0010-household-sync.md)).
+> **Status: v0.18.0.** Stock is kept on each phone and works with no signal. Phones in one household sync through a small Cloudflare Worker ([ADR 0010](docs/adr/0010-household-sync.md)). 105 starter recipes with full methods, use-by and best-before batches, and a shared product library are in. See the [changelog](CHANGELOG.md) and the [latest release](../../releases/latest).
 
 ## What it does
 
@@ -31,10 +31,10 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
 
 | Page | What it is for |
 | --- | --- |
-| **Home** | The assessment: a readiness score (share of items at their "keep at least" target), what is on the list, meals ready, use-by soon, and the running-low items with one-tap + / −. |
+| **Home** | The assessment. A teal header with the date and how stocked the house is (a big % and one bar split into good, low and out), three tiles for the list, meals ready and dates soon, then the running-low items with one-tap + / −. |
 | **Pantry** | Everything kept. The kitchen first (pantry, fridge, freezer), then the extra stock stored away further down (prep pantry, spare cupboard, garage, medical, hygiene). Search, filter by place or running low, one tap to use or add. Long-press an item to move stock, e.g. from the prep pantry to the pantry. |
 | **Shopping** | A list grouped by shop (Woolworths, Coles, Aldi, IGA). Pull in everything running low in one tap. Tap a line to put it in the trolley, then *Put away* adds it all to stock. |
-| **Recipes** | Your saved recipes, matched against what is in stock. Paste a link (the app reads the name, time and ingredients; the method stays on the site, one tap away) or write your own. Add whatever is missing to the list in one tap. Starter ideas fill in the rest. |
+| **Recipes** | Your saved recipes, matched against what is in stock. Paste a link (the app reads the name, time and ingredients; the method stays on the site, one tap away) or write your own. Add whatever is missing to the list in one tap. **105 starter recipes** with full methods (Australian metric) sit beside them: search, filter by Breakfast, Dinner, Quick, Vegetarian, Soup, Baking or Slow cook, and the ones you can make soonest come first. Each is marked *Untested* until the household has cooked and rated it. |
 | **Prices** | *Put away* asks what each line cost (optional); each item shows its last price per shop, cheapest first; Insights adds up the week. |
 | **Insights** (from Home) | Targets met, running low, out of stock, readiness by location, use-by in the next fortnight, most-used items over 30 days, and who changed what. |
 
@@ -43,6 +43,8 @@ Built by [Combination Soup Studio](https://combinationsoupstudio.com.au) in Bate
 **Product pictures.** Every item shows its product: your photo, or its picture from Open Food Facts (by barcode, or *Find picture* by name). Cards show one picture per item or pack, so 4 potatoes is a pile of four, and − / + on the shopping list grows it. Pictures are fetched once (a few KB each) and kept on the phone; nothing is bundled, so the app stays small.
 
 Stock cards show how long each item lasts at the rate you use it ("~6 days left"), learned from your own history. *I cooked this* on a recipe takes what it used out of stock.
+
+**Dates.** Every date is *Use by* or *Best before*: past a use by reads "Don't eat" in red, past a best before reads "Check it" in amber. Some of an item can carry one date and some another (batches); using stock always takes the soonest first ("eat me first"), and a top-up gets a guessed date from how long the item has kept before. Adding several of one product can be split into lots, each with its own amount, place and date. Settings has a choice of look: *Market fresh* (the default) or *Warm pantry*.
 
 Every change is logged with who made it, so two people can share one stock list without arguing about who used the last of the milk.
 
@@ -62,15 +64,15 @@ flowchart LR
     UI[Pages and widgets] --> Store[HouseholdStore<br/>single source of truth]
     Store --> Logic[Insights and recipe matching<br/>pure Dart]
     Store --> Backend[StorageBackend]
-    Backend --> File[(JSON file<br/>phase 0)]
+    Backend --> File[(JSON file<br/>on the phone)]
   end
-  Backend -. sync .-> API[Cloudflare Worker<br/>one Durable Object per household]
-  API -. phase 2 .-> Claude[Claude, small model<br/>Batemans Bay prices]
+  Backend -- sync --> API[Cloudflare Worker<br/>one Durable Object per household]
+  API -. planned .-> Claude[Claude, small model<br/>AI extras]
 ```
 
 - **Flutter / Dart**, Material 3, Android first. [ADR 0001](docs/adr/0001-flutter-for-android.md)
 - **One store, one way in.** Every change goes through `HouseholdStore`, which validates it, logs it and saves it. The pages only read and call methods. [ADR 0002](docs/adr/0002-local-first-store.md)
-- **Storage behind an interface.** Phase 0 writes a JSON file on the phone, atomically (temp file, then rename). Phase 1 puts a sync backend behind the same interface. [ADR 0003](docs/adr/0003-cloudflare-backend.md)
+- **Storage behind an interface.** The phone writes a JSON file, atomically (temp file, then rename), and works with no signal. A sync backend sits behind the same interface and talks to one Cloudflare Durable Object per household. [ADR 0003](docs/adr/0003-cloudflare-backend.md), [ADR 0010](docs/adr/0010-household-sync.md)
 - **Logic is plain Dart**, with no Flutter imports, so it is fast to test.
 - **Recipes respect their authors.** A linked recipe keeps only its name, time and ingredient names; the method stays on the author's site. [ADR 0004](docs/adr/0004-saved-recipes.md)
 
@@ -89,9 +91,9 @@ test/         unit tests for the store and logic, widget tests at phone size
 | --- | --- | --- |
 | Branch | `feat/…`, `fix/…`, `docs/…` | One change per branch, [Conventional Commits](https://www.conventionalcommits.org/) messages. |
 | Pull request | GitHub | The template asks what changed, why, and how it was tested. |
-| CI | [`ci.yml`](.github/workflows/ci.yml) | Formatting, `flutter analyze --fatal-infos`, all tests with coverage, then a debug APK build. Must pass to merge. |
+| CI | [`ci.yml`](.github/workflows/ci.yml) | Formatting, `flutter analyze --fatal-infos`, all tests with coverage, the sync server tests, a check that this README and the changelog name the same version as `pubspec.yaml` ([ADR 0015](docs/adr/0015-readme-version-check.md)), then a release APK build. Must pass to merge. |
 | Merge | `main` | Squash merge. `main` is always releasable. |
-| Release | [`release.yml`](.github/workflows/release.yml) | Bump `version:` in `pubspec.yaml` and merge. CI tests, builds a signed release APK, tags `vX.Y.Z` and publishes it with a SHA-256 checksum and the changelog notes. |
+| Release | [`release.yml`](.github/workflows/release.yml) | Bump `version:` in `pubspec.yaml`, move the changelog notes and update the Status line above, then merge. CI tests, builds a signed release APK, tags `vX.Y.Z` and publishes it with a SHA-256 checksum and the changelog notes. |
 | Dependencies | [Dependabot](.github/dependabot.yml) | Weekly update PRs for packages, monthly for Actions. |
 
 Release process and signing: [docs/RELEASING.md](docs/RELEASING.md). How to contribute: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -122,10 +124,11 @@ flutter run         # on a connected phone or emulator
 | **6c** | 0.11 | Names match however they are typed: same-thing names folded, close spellings asked once and remembered, "also called". **Done.** |
 | **6d** | 0.12 | Drawn food pictures (30, ink and wash), Settings > Pictures. **Done.** |
 | **6e** | 0.13 | Photos shared between phones; a product library by barcode (fast scans, set up as a household keeps it); count or measure chosen up front. **Done.** |
-| 6f | 0.13.x | Report a library photo; library review before other households join. |
-| 7 | 0.13 | Smart Shopper: cost per meal, weekly challenges, savings, health grade over time. |
-| 8 | 0.14 | Meal planner, family and pet pages, shop mode; home-screen widget and printable stock sheet. |
-| 9 | 0.15 | AI extras: ask the pantry, local specials, messy receipts (a small, cheap model behind the Worker). |
+| **6f** | 0.14 | Drawn fresh fruit, vegetables and herbs (141 things), one of it or a heap, names matched however they are typed. **Done.** |
+| **7** | 0.16, 0.17 | 105 starter recipes with full methods (packs 1 and 2 of 4), browse and filter, *Untested* labels, `CLAUDE.md`. **Done.** |
+| **8** | 0.18 | Use by or best before, split into lots, colour glow-up with a choice of look, new top of Home. **Done.** |
+| Next | | Starter recipe packs 3 and 4; recipe ratings shared across users ([#31](../../issues/31)); the Add item button no longer covering the last row ([#41](../../issues/41)); the app logo ([#39](../../issues/39), parked). |
+| Later | | Report a library photo and review the library before other households join. Smart Shopper: cost per meal, weekly challenges, savings, health grade over time. Meal planner, family and pet pages, shop mode, home-screen widget, printable stock sheet. AI extras: ask the pantry, local specials, messy receipts (a small, cheap model behind the Worker). |
 
 Decisions are recorded as [ADRs](docs/adr/). Changes are listed in the [changelog](CHANGELOG.md).
 
