@@ -55,10 +55,14 @@ final Map<String, Object?> pictures = File('tool/screens/pictures.json').existsS
     ? (jsonDecode(File('tool/screens/pictures.json').readAsStringSync()) as Map).cast<String, Object?>()
     : {};
 
+/// Today at midnight. The pages read the real clock, so the demo dates are set relative to the day the
+/// tool runs, or everything in the demo stock would look long past its date.
+final DateTime demoNow = DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day);
+
 Future<HouseholdStore> demoStore() async {
-  final s = HouseholdStore(MemoryBackend(), clock: () => DateTime(2026, 11, 16, 12));
+  final s = HouseholdStore(MemoryBackend(), clock: () => demoNow.add(const Duration(hours: 12)));
   await s.load();
-  final now = DateTime(2026, 11, 16);
+  final now = demoNow;
   Future<void> add(String n, String loc, double q, String u, double t, {DateTime? useBy}) =>
       s.addItem(name: n, locationId: loc, quantity: q, unit: u, target: t, useBy: useBy);
   await add('White rice', 'prep', 10, 'kg', 10);
